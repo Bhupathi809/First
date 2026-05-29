@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bhupathi Creates – Professional Thumbnail Design</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --deep: #0f0f14;
+      --card: #141419;
+      --border: #222230;
+      --gold: #f5c542;
+      --gold2: #ffdd77;
+      --white: #f5f5f0;
+      --muted: #888899;
+      --accent: #e84545;
+      --grad: linear-gradient(135deg, #f5c542 0%, #e84545 100%);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--deep); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 99px; }
+
+    /* ===== NOISE OVERLAY ===== */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 70px;
+      background: rgba(10,10,10,0.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s;
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.7rem;
+      letter-spacing: 2px;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--black) !important;
+      padding: 8px 20px;
+      border-radius: 4px;
+      font-weight: 700 !important;
+      font-size: 0.85rem !important;
+      transition: transform 0.2s, box-shadow 0.2s !important;
+    }
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(245,197,66,0.35) !important;
+    }
+    .nav-cta::after { display: none !important; }
+
+    /* HAMBURGER */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 70px; left: 0; right: 0;
+      background: rgba(10,10,10,0.97);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 5%;
+      z-index: 999;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 500;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-menu .m-cta {
+      background: var(--gold);
+      color: var(--black);
+      text-align: center;
+      padding: 12px;
+      border-radius: 6px;
+      font-weight: 700;
+      border: none;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 100px 5% 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 50%, rgba(245,197,66,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 20% 70%, rgba(232,69,69,0.06) 0%, transparent 60%),
+        var(--black);
+    }
+
+    .hero-grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 750px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245,197,66,0.1);
+      border: 1px solid rgba(245,197,66,0.3);
+      border-radius: 99px;
+      padding: 6px 16px;
+      font-size: 0.8rem;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .hero-badge .dot {
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.4); }
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 10vw, 8rem);
+      line-height: 0.92;
+      letter-spacing: 2px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+
+    .hero h1 .outline-text {
+      -webkit-text-stroke: 2px var(--gold);
+      color: transparent;
+    }
+
+    .hero h1 .fill-text {
+      color: var(--white);
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+
+    .btn-primary {
+      background: var(--grad);
+      color: var(--black);
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 14px 32px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.2s, box-shadow 0.2s;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(245,197,66,0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 13px 30px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 4rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+      animation: fadeUp 0.7s 0.4s ease both;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.4rem;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    .hero-stat p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    /* FLOATING THUMBNAIL CARDS */
+    .hero-visual {
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: fadeIn 1s 0.5s ease both;
+      z-index: 2;
+    }
+
+    .thumb-card {
+      width: 200px;
+      height: 112px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.3s;
+    }
+
+    .thumb-card:hover { transform: scale(1.04); }
+    .thumb-card:nth-child(2) { margin-left: 30px; }
+    .thumb-card:nth-child(3) { margin-left: 15px; }
+
+    .thumb-card .tc-bg {
+      position: absolute;
+      inset: 0;
+    }
+
+    .tc-1 { background: linear-gradient(135deg, #1a0533 0%, #5c1aa0 50%, #f5c542 100%); }
+    .tc-2 { background: linear-gradient(135deg, #001f3f 0%, #0066cc 60%, #e84545 100%); }
+    .tc-3 { background: linear-gradient(135deg, #0d1a00 0%, #2d6a00 50%, #f5c542 100%); }
+
+    .thumb-card .tc-label {
+      position: absolute;
+      bottom: 8px; left: 10px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      color: #fff;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+    }
+
+    .thumb-card .tc-badge {
+      position: absolute;
+      top: 8px; right: 8px;
+      background: var(--gold);
+      color: var(--black);
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 3px;
+      letter-spacing: 0.5px;
+    }
+
+    /* FLOATING SHAPES */
+    .shape {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+    .shape-1 { width: 400px; height: 400px; background: rgba(245,197,66,0.05); top: 10%; right: 10%; }
+    .shape-2 { width: 300px; height: 300px; background: rgba(232,69,69,0.05); bottom: 10%; left: 5%; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* ===== MARQUEE ===== */
+    .marquee-wrap {
+      overflow: hidden;
+      background: var(--gold);
+      padding: 12px 0;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 3rem;
+      animation: marquee 20s linear infinite;
+      width: max-content;
+    }
+
+    .marquee-track span {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      color: var(--black);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .marquee-track span::after {
+      content: '★';
+      font-size: 0.8rem;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ===== SECTION COMMONS ===== */
+    section { padding: 100px 5%; }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      letter-spacing: 1px;
+      line-height: 1.05;
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 550px;
+      font-weight: 300;
+    }
+
+    /* ===== SERVICES ===== */
+    #services { background: var(--deep); }
+
+    .services-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2rem;
+      margin-bottom: 4rem;
+      flex-wrap: wrap;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .service-card {
+      background: var(--card);
+      padding: 2.5rem;
+      transition: background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: var(--grad);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s;
+    }
+
+    .service-card:hover { background: #1a1a22; }
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-icon {
+      font-size: 2rem;
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+
+    .service-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--white);
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    .service-card .price-tag {
+      display: inline-block;
+      margin-top: 1.5rem;
+      background: rgba(245,197,66,0.1);
+      border: 1px solid rgba(245,197,66,0.25);
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== PORTFOLIO SHOWCASE ===== */
+    #portfolio { background: var(--black); }
+
+    .portfolio-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 1rem;
+    }
+
+    .port-item {
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      border: 1px solid var(--border);
+    }
+
+    .port-item:first-child {
+      grid-column: 1 / 3;
+      grid-row: 1;
+    }
+
+    .port-item .port-bg {
+      height: 220px;
+      transition: transform 0.4s;
+    }
+
+    .port-item:first-child .port-bg { height: 300px; }
+
+    .port-item:hover .port-bg { transform: scale(1.06); }
+
+    .p1 { background: linear-gradient(135deg, #0d0221 0%, #5c006e 40%, #f5c542 100%); }
+    .p2 { background: linear-gradient(135deg, #001233 0%, #023e8a 50%, #e84545 100%); }
+    .p3 { background: linear-gradient(135deg, #04100a 0%, #1b6c3e 50%, #c5f542 100%); }
+    .p4 { background: linear-gradient(135deg, #1a0000 0%, #7a0000 50%, #ff6b6b 100%); }
+    .p5 { background: linear-gradient(135deg, #00101a 0%, #003459 50%, #00a8e8 100%); }
+
+    .port-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 55%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.2rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .port-item:hover .port-overlay { opacity: 1; }
+
+    .port-overlay h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .port-overlay span {
+      font-size: 0.78rem;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    /* INNER text designs on thumbnails */
+    .port-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .port-title-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 3px;
+      color: rgba(255,255,255,0.85);
+      text-align: center;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.7);
+    }
+
+    .port-item:first-child .port-title-text { font-size: 2.2rem; }
+
+    /* ===== WHY US ===== */
+    #why { background: var(--deep); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .why-features {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    .why-feat {
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+    }
+
+    .feat-icon {
+      width: 44px; height: 44px;
+      background: rgba(245,197,66,0.1);
+      border: 1px solid rgba(245,197,66,0.2);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .feat-text h4 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .feat-text p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .why-visual {
+      position: relative;
+    }
+
+    .big-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .big-card::after {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(245,197,66,0.12) 0%, transparent 70%);
+    }
+
+    .big-card-label {
+      font-size: 0.75rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    .tool-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+
+    .tool-pill {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: var(--white);
+      font-size: 0.82rem;
+      padding: 5px 14px;
+      border-radius: 99px;
+      font-weight: 500;
+    }
+
+    .process-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .p-step {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .p-step-num {
+      width: 28px; height: 28px;
+      background: var(--grad);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--black);
+      flex-shrink: 0;
+    }
+
+    .p-step-text {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* ===== PRICING ===== */
+    #pricing { background: var(--black); }
+
+    .pricing-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .price-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.5rem 2rem;
+      position: relative;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .price-card.popular {
+      border-color: var(--gold);
+      background: linear-gradient(145deg, #1a1a00 0%, var(--card) 100%);
+    }
+
+    .price-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: -12px; left: 50%;
+      transform: translateX(-50%);
+      background: var(--grad);
+      color: var(--black);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 4px 16px;
+      border-radius: 99px;
+    }
+
+    .price-plan {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .price-amount {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      letter-spacing: 1px;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+
+    .price-amount sup {
+      font-size: 1.5rem;
+      vertical-align: super;
+      color: var(--gold);
+    }
+
+    .price-per {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .price-divider {
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    .price-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .price-features li {
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .price-features li .check {
+      color: var(--gold);
+      font-size: 0.85rem;
+    }
+
+    .btn-price {
+      width: 100%;
+      padding: 13px;
+      border-radius: 6px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--white);
+      transition: all 0.2s;
+      text-decoration: none;
+      display: block;
+      text-align: center;
+    }
+
+    .btn-price:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-price.btn-price-gold {
+      background: var(--grad);
+      border-color: transparent;
+      color: var(--black);
+    }
+
+    .btn-price.btn-price-gold:hover {
+      box-shadow: 0 8px 25px rgba(245,197,66,0.3);
+    }
+
+    /* ===== TESTIMONIALS ===== */
+    #testimonials { background: var(--deep); }
+
+    .test-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .test-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      position: relative;
+      transition: border-color 0.3s;
+    }
+
+    .test-card:hover { border-color: rgba(245,197,66,0.3); }
+
+    .test-quote {
+      font-size: 2rem;
+      color: var(--gold);
+      font-family: Georgia, serif;
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .test-text {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+
+    .test-author {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .test-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--black);
+      flex-shrink: 0;
+    }
+
+    .av1 { background: var(--gold); }
+    .av2 { background: var(--accent); }
+    .av3 { background: #42e8a0; }
+
+    .test-author-info h5 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .test-author-info span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .stars {
+      color: var(--gold);
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ===== PROCESS SECTION ===== */
+    #process { background: var(--black); }
+
+    .process-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .process-flow {
+      display: flex;
+      gap: 0;
+      position: relative;
+      flex-wrap: wrap;
+    }
+
+    .process-flow::before {
+      content: '';
+      position: absolute;
+      top: 36px; left: 50px;
+      right: 50px; height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--accent));
+      z-index: 0;
+    }
+
+    .proc-step {
+      flex: 1;
+      min-width: 160px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      padding: 0 1rem;
+    }
+
+    .proc-num {
+      width: 72px; height: 72px;
+      background: var(--card);
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+
+    .proc-step h4 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .proc-step p {
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.6;
+    }
+
+    /* ===== CONTACT ===== */
+    #contact { background: var(--deep); }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-info h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+      line-height: 1.1;
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .contact-icon {
+      width: 44px; height: 44px;
+      background: rgba(245,197,66,0.08);
+      border: 1px solid rgba(245,197,66,0.2);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-item-text span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 2px;
+    }
+
+    .contact-item-text a,
+    .contact-item-text p {
+      color: var(--white) !important;
+      font-size: 0.95rem !important;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.2s;
+      margin: 0 !important;
+    }
+
+    .contact-item-text a:hover { color: var(--gold) !important; }
+
+    /* FORM */
+    .contact-form {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: var(--white);
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+      resize: vertical;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: #444455; }
+    .form-group select option { background: var(--card); }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 14px;
+      background: var(--grad);
+      color: var(--black);
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: 0.5rem;
+    }
+
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(245,197,66,0.3);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--black);
+      border-top: 1px solid var(--border);
+      padding: 60px 5% 30px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 4rem;
+    }
+
+    .footer-brand .nav-logo { font-size: 2rem; display: block; margin-bottom: 1rem; }
+    .footer-brand p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.7;
+      max-width: 260px;
+    }
+
+    .footer-col h5 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--white);
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .footer-col ul a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-bottom p {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .footer-bottom span {
+      color: var(--gold);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .social-link {
+      width: 36px; height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .social-link:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ===== BACK TO TOP ===== */
+    .back-top {
+      position: fixed;
+      bottom: 30px; right: 30px;
+      width: 44px; height: 44px;
+      background: var(--grad);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      color: var(--black);
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s, transform 0.2s;
+      z-index: 100;
+    }
+
+    .back-top.visible { opacity: 1; pointer-events: all; }
+    .back-top:hover { transform: translateY(-3px); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1100px) {
+      .hero-visual { display: none; }
+      .why-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr 1fr; }
+      .port-item:first-child { grid-column: 1 / 3; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .hero { padding: 90px 5% 50px; min-height: auto; }
+      .hero h1 { font-size: clamp(3rem, 12vw, 5rem); }
+      .hero-stats { gap: 2rem; }
+
+      .services-header { flex-direction: column; }
+      .form-row { grid-template-columns: 1fr; }
+      .contact-wrap { grid-template-columns: 1fr; gap: 3rem; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .process-flow::before { display: none; }
+      .proc-step { min-width: 130px; }
+
+      section { padding: 70px 5%; }
+
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+      .port-item:first-child { grid-column: 1; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-buttons { flex-direction: column; }
+      .btn-primary, .btn-outline { text-align: center; }
+      .footer-top { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .process-flow { gap: 1.5rem; }
+      .proc-step { width: 100%; flex-direction: row; text-align: left; gap: 1rem; }
+      .proc-step h4, .proc-step p { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAV ===== -->
+  <nav>
+    <a href="#" class="nav-logo">Bhupathi Creates</a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact" class="nav-cta">Get Started</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services" onclick="closeMobile()">Services</a>
+    <a href="#portfolio" onclick="closeMobile()">Portfolio</a>
+    <a href="#why" onclick="closeMobile()">Why Us</a>
+    <a href="#pricing" onclick="closeMobile()">Pricing</a>
+    <a href="#testimonials" onclick="closeMobile()">Reviews</a>
+    <a href="#contact" class="m-cta" onclick="closeMobile()">Get Started →</a>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-grid-lines"></div>
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Now Accepting New Clients
+      </div>
+
+      <h1>
+        <span class="fill-text">THUMBNAILS</span><br>
+        <span class="outline-text">THAT STOP</span><br>
+        <span class="fill-text">THE SCROLL.</span>
+      </h1>
+
+      <p class="hero-sub">
+        Bhupathi Creates crafts high-converting, professional thumbnails using Photoshop — designed by expert thumbnail makers who understand clicks, emotion, and visual storytelling.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#contact" class="btn-primary">Order a Thumbnail →</a>
+        <a href="#portfolio" class="btn-outline">See Our Work</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <h3>500+</h3>
+          <p>Thumbnails Delivered</p>
+        </div>
+        <div class="hero-stat">
+          <h3>98%</h3>
+          <p>Client Satisfaction</p>
+        </div>
+        <div class="hero-stat">
+          <h3>48h</h3>
+          <p>Delivery Time</p>
+        </div>
+        <div class="hero-stat">
+          <h3>24/7</h3>
+          <p>Support Available</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Thumbnail Cards -->
+    <div class="hero-visual">
+      <div class="thumb-card">
+        <div class="tc-bg tc-1"></div>
+        <div class="tc-label">GAMING SERIES</div>
+        <div class="tc-badge">VIRAL</div>
+      </div>
+      <div class="thumb-card">
+        <div class="tc-bg tc-2"></div>
+        <div class="tc-label">TECH REVIEW</div>
+        <div class="tc-badge">PRO</div>
+      </div>
+      <div class="thumb-card">
+        <div class="tc-bg tc-3"></div>
+        <div class="tc-label">LIFESTYLE VLOG</div>
+        <div class="tc-badge">NEW</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MARQUEE ===== -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>YouTube Thumbnails</span>
+      <span>Gaming Thumbnails</span>
+      <span>Tech Thumbnails</span>
+      <span>Vlog Thumbnails</span>
+      <span>Educational Thumbnails</span>
+      <span>Photoshop Experts</span>
+      <span>Fast Delivery</span>
+      <span>Click-Worthy Designs</span>
+      <!-- Repeat for seamless loop -->
+      <span>YouTube Thumbnails</span>
+      <span>Gaming Thumbnails</span>
+      <span>Tech Thumbnails</span>
+      <span>Vlog Thumbnails</span>
+      <span>Educational Thumbnails</span>
+      <span>Photoshop Experts</span>
+      <span>Fast Delivery</span>
+      <span>Click-Worthy Designs</span>
+    </div>
+  </div>
+
+  <!-- ===== SERVICES ===== -->
+  <section id="services">
+    <div class="services-header">
+      <div>
+        <div class="section-label">What We Offer</div>
+        <h2 class="section-title">SERVICES BUILT<br>FOR CREATORS</h2>
+      </div>
+      <p class="section-desc">Every thumbnail we create is crafted with intent — color psychology, typography, and composition engineered to maximize your click-through rate.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-icon">🎮</span>
+        <h3>Gaming Thumbnails</h3>
+        <p>High-energy, vibrant designs built for gaming channels. Dynamic characters, dramatic lighting, and bold text that stands out in competitive feeds.</p>
+        <span class="price-tag">Starting at ₹199</span>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">📱</span>
+        <h3>Tech & Review Thumbnails</h3>
+        <p>Clean, modern layouts for tech reviewers and gadget channels. Product-focused designs with sleek gradients and professional typography.</p>
+        <span class="price-tag">Starting at ₹199</span>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🎬</span>
+        <h3>Vlog Thumbnails</h3>
+        <p>Personality-forward thumbnails that highlight your face and story. Warm tones, expressive text overlays, and emotional hooks that connect.</p>
+        <span class="price-tag">Starting at ₹149</span>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">📚</span>
+        <h3>Educational Thumbnails</h3>
+        <p>Trust-building designs for educational and tutorial channels. Clear hierarchy, readable text, and authoritative color schemes.</p>
+        <span class="price-tag">Starting at ₹149</span>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🔥</span>
+        <h3>Bulk Thumbnail Packs</h3>
+        <p>Planning a series? Get a consistent, branded thumbnail style for your whole series at discounted bundle pricing.</p>
+        <span class="price-tag">Custom Pricing</span>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">⚡</span>
+        <h3>Rush Delivery</h3>
+        <p>Need it in under 12 hours? Our rush delivery service ensures your thumbnail is ready before your video goes live — no compromises.</p>
+        <span class="price-tag">+₹99 Add-on</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PORTFOLIO ===== -->
+  <section id="portfolio">
+    <div class="portfolio-header">
+      <div class="section-label">Our Work</div>
+      <h2 class="section-title">PORTFOLIO SHOWCASE</h2>
+      <p class="section-desc" style="margin: 0 auto;">A glimpse of what our Photoshop experts have created — every design engineered to get clicked.</p>
+    </div>
+
+    <div class="portfolio-grid">
+      <div class="port-item">
+        <div class="port-bg p1"></div>
+        <div class="port-inner">
+          <div class="port-title-text">EPIC BOSS FIGHT<br>CHALLENGE</div>
+        </div>
+        <div class="port-overlay">
+          <h4>Gaming Series Thumbnail</h4>
+          <span>YouTube • Gaming Channel</span>
+        </div>
+      </div>
+
+      <div class="port-item">
+        <div class="port-bg p2"></div>
+        <div class="port-inner">
+          <div class="port-title-text">IPHONE 16<br>REVIEW</div>
+        </div>
+        <div class="port-overlay">
+          <h4>Tech Review Thumbnail</h4>
+          <span>YouTube • Tech Channel</span>
+        </div>
+      </div>
+
+      <div class="port-item">
+        <div class="port-bg p3"></div>
+        <div class="port-inner">
+          <div class="port-title-text">MORNING<br>ROUTINE</div>
+        </div>
+        <div class="port-overlay">
+          <h4>Vlog Thumbnail</h4>
+          <span>YouTube • Lifestyle</span>
+        </div>
+      </div>
+
+      <div class="port-item">
+        <div class="port-bg p4"></div>
+        <div class="port-inner">
+          <div class="port-title-text">LEARN PYTHON<br>IN 1 HOUR</div>
+        </div>
+        <div class="port-overlay">
+          <h4>Tutorial Thumbnail</h4>
+          <span>YouTube • Education</span>
+        </div>
+      </div>
+
+      <div class="port-item">
+        <div class="port-bg p5"></div>
+        <div class="port-inner">
+          <div class="port-title-text">TOP 10<br>TIPS 2025</div>
+        </div>
+        <div class="port-overlay">
+          <h4>Listicle Thumbnail</h4>
+          <span>YouTube • General</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHY US ===== -->
+  <section id="why">
+    <div class="why-grid">
+      <div>
+        <div class="section-label">Why Choose Us</div>
+        <h2 class="section-title">DESIGNED TO<br>GET CLICKED.</h2>
+        <p class="section-desc" style="margin-bottom: 2.5rem;">We don't just make thumbnails pretty. We make them perform. Every design decision is backed by knowledge of what works on YouTube's algorithm and human psychology.</p>
+
+        <div class="why-features">
+          <div class="why-feat">
+            <div class="feat-icon">🎨</div>
+            <div class="feat-text">
+              <h4>Photoshop Professionals Only</h4>
+              <p>Every thumbnail is handcrafted by skilled Photoshop designers — no AI-generated templates, no shortcuts.</p>
+            </div>
+          </div>
+          <div class="why-feat">
+            <div class="feat-icon">📈</div>
+            <div class="feat-text">
+              <h4>CTR-Optimized Designs</h4>
+              <p>Our designs are built with click-through rate in mind. We study trends, competitor analysis, and platform best practices.</p>
+            </div>
+          </div>
+          <div class="why-feat">
+            <div class="feat-icon">🔄</div>
+            <div class="feat-text">
+              <h4>Unlimited Revisions</h4>
+              <p>Not 100% satisfied? We revise until you are. Your approval is the only deadline that matters.</p>
+            </div>
+          </div>
+          <div class="why-feat">
+            <div class="feat-icon">⚡</div>
+            <div class="feat-text">
+              <h4>Fast 48-Hour Delivery</h4>
+              <p>Standard delivery in 48 hours. Rush orders available for same-day or next-day turnaround.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="why-visual">
+        <div class="big-card">
+          <div class="big-card-label">Our Toolkit</div>
+          <div class="tool-pills">
+            <span class="tool-pill">Adobe Photoshop</span>
+            <span class="tool-pill">Photo Manipulation</span>
+            <span class="tool-pill">Color Grading</span>
+            <span class="tool-pill">Typography</span>
+            <span class="tool-pill">Compositing</span>
+            <span class="tool-pill">Background Removal</span>
+            <span class="tool-pill">Visual Hierarchy</span>
+            <span class="tool-pill">Brand Consistency</span>
+          </div>
+
+          <div class="big-card-label" style="margin-top:0.5rem;">Our Process</div>
+          <div class="process-steps">
+            <div class="p-step">
+              <div class="p-step-num">1</div>
+              <div class="p-step-text">You share your video title, concept & references</div>
+            </div>
+            <div class="p-step">
+              <div class="p-step-num">2</div>
+              <div class="p-step-text">Our designer sketches the concept and layout</div>
+            </div>
+            <div class="p-step">
+              <div class="p-step-num">3</div>
+              <div class="p-step-text">Full Photoshop design is created and polished</div>
+            </div>
+            <div class="p-step">
+              <div class="p-step-num">4</div>
+              <div class="p-step-text">Delivered in 48h — revise until you love it</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROCESS ===== -->
+  <section id="process">
+    <div class="process-header">
+      <div class="section-label">How It Works</div>
+      <h2 class="section-title">FROM IDEA TO THUMBNAIL</h2>
+    </div>
+
+    <div class="process-flow">
+      <div class="proc-step">
+        <div class="proc-num">01</div>
+        <h4>Place Your Order</h4>
+        <p>Fill out our contact form with your details, niche, and references.</p>
+      </div>
+      <div class="proc-step">
+        <div class="proc-num">02</div>
+        <h4>We Design</h4>
+        <p>Our Photoshop expert gets to work creating your custom thumbnail.</p>
+      </div>
+      <div class="proc-step">
+        <div class="proc-num">03</div>
+        <h4>Review & Revise</h4>
+        <p>You review the draft and request any changes you'd like.</p>
+      </div>
+      <div class="proc-step">
+        <div class="proc-num">04</div>
+        <h4>Final Delivery</h4>
+        <p>Receive high-resolution PNG/JPG files ready to upload.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRICING ===== -->
+  <section id="pricing">
+    <div class="pricing-header">
+      <div class="section-label">Pricing</div>
+      <h2 class="section-title">SIMPLE, TRANSPARENT PRICING</h2>
+      <p class="section-desc" style="margin: 0 auto; text-align:center;">No hidden fees. No surprises. Just great thumbnails at prices that make sense for creators of every size.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-plan">Starter</div>
+        <div class="price-amount"><sup>₹</sup>149</div>
+        <div class="price-per">per thumbnail</div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li><span class="check">✓</span> 1 Custom Thumbnail</li>
+          <li><span class="check">✓</span> 72-Hour Delivery</li>
+          <li><span class="check">✓</span> 2 Revisions</li>
+          <li><span class="check">✓</span> PNG + JPG Formats</li>
+          <li><span class="check">✓</span> Email Support</li>
+        </ul>
+        <a href="#contact" class="btn-price">Get Started</a>
+      </div>
+
+      <div class="price-card popular">
+        <div class="popular-badge">⭐ Most Popular</div>
+        <div class="price-plan">Pro</div>
+        <div class="price-amount"><sup>₹</sup>299</div>
+        <div class="price-per">per thumbnail</div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li><span class="check">✓</span> 1 Custom Thumbnail</li>
+          <li><span class="check">✓</span> 48-Hour Delivery</li>
+          <li><span class="check">✓</span> Unlimited Revisions</li>
+          <li><span class="check">✓</span> Source PSD File</li>
+          <li><span class="check">✓</span> Priority Support</li>
+          <li><span class="check">✓</span> A/B Variant Included</li>
+        </ul>
+        <a href="#contact" class="btn-price btn-price-gold">Order Now →</a>
+      </div>
+
+      <div class="price-card">
+        <div class="price-plan">Bundle</div>
+        <div class="price-amount"><sup>₹</sup>999</div>
+        <div class="price-per">pack of 5 thumbnails</div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li><span class="check">✓</span> 5 Custom Thumbnails</li>
+          <li><span class="check">✓</span> 48-Hour Each</li>
+          <li><span class="check">✓</span> Unlimited Revisions</li>
+          <li><span class="check">✓</span> Consistent Brand Style</li>
+          <li><span class="check">✓</span> PSD Source Files</li>
+          <li><span class="check">✓</span> Dedicated Designer</li>
+        </ul>
+        <a href="#contact" class="btn-price">Get Bundle</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section id="testimonials">
+    <div class="test-header">
+      <div class="section-label">Client Reviews</div>
+      <h2 class="section-title">WHAT CREATORS SAY</h2>
+    </div>
+
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <div class="test-quote">"</div>
+        <p class="test-text">My CTR went from 3% to 8% after switching to Bhupathi Creates thumbnails. The designs are incredible — exactly what my gaming channel needed.</p>
+        <div class="test-author">
+          <div class="test-avatar av1">AK</div>
+          <div class="test-author-info">
+            <h5>Arjun Kumar</h5>
+            <span>Gaming YouTuber • 45K Subscribers</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <div class="test-quote">"</div>
+        <p class="test-text">Super professional team. They understood my tech review style perfectly and delivered a stunning thumbnail within 24 hours. Worth every rupee!</p>
+        <div class="test-author">
+          <div class="test-avatar av2">SR</div>
+          <div class="test-author-info">
+            <h5>Sanjana Reddy</h5>
+            <span>Tech Reviewer • 120K Subscribers</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <div class="test-quote">"</div>
+        <p class="test-text">I've tried many thumbnail services but Bhupathi Creates is on another level. The Photoshop work is premium quality and the revisions were fast.</p>
+        <div class="test-author">
+          <div class="test-avatar av3">PM</div>
+          <div class="test-author-info">
+            <h5>Priya Mehta</h5>
+            <span>Lifestyle Creator • 28K Subscribers</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <div class="contact-wrap">
+      <div class="contact-info">
+        <div class="section-label">Get In Touch</div>
+        <h2>LET'S CREATE YOUR NEXT THUMBNAIL</h2>
+        <p>Ready to boost your click-through rate? Reach out to us and our team will get back to you within a few hours.</p>
+
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="contact-icon">📧</div>
+            <div class="contact-item-text">
+              <span>Email Us</span>
+              <a href="mailto:bhupathinaidu0987@gmail.com">bhupathinaidu0987@gmail.com</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div class="contact-item-text">
+              <span>Call / WhatsApp</span>
+              <a href="tel:+911234567891">+91 1234567891</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">⏱️</div>
+            <div class="contact-item-text">
+              <span>Response Time</span>
+              <p>Within 2–4 hours (Mon–Sat)</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🌍</div>
+            <div class="contact-item-text">
+              <span>We Work With</span>
+              <p>Creators Worldwide</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <h3 style="font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:1.5rem;">Send Us a Message</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Arjun" />
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Kumar" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="your@email.com" />
+        </div>
+
+        <div class="form-group">
+          <label>YouTube Channel / Niche</label>
+          <input type="text" placeholder="e.g. Gaming channel – 50K subs" />
+        </div>
+
+        <div class="form-group">
+          <label>Thumbnail Type</label>
+          <select>
+            <option value="">Select a type…</option>
+            <option>Gaming Thumbnail</option>
+            <option>Tech / Review Thumbnail</option>
+            <option>Vlog Thumbnail</option>
+            <option>Educational Thumbnail</option>
+            <option>Listicle / Top 10 Thumbnail</option>
+            <option>Bulk Pack (5+)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Your Message / Brief</label>
+          <textarea rows="4" placeholder="Tell us your video title, concept, colors you like, any references…"></textarea>
+        </div>
+
+        <button class="form-submit" onclick="handleSubmit(this)">Send Message →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">Bhupathi Creates</a>
+        <p>Professional Photoshop thumbnail designers helping YouTube creators grow through click-worthy, high-converting visuals.</p>
+      </div>
+
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">Gaming Thumbnails</a></li>
+          <li><a href="#services">Tech Thumbnails</a></li>
+          <li><a href="#services">Vlog Thumbnails</a></li>
+          <li><a href="#services">Educational</a></li>
+          <li><a href="#services">Bulk Packs</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#why">About Us</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="mailto:bhupathinaidu0987@gmail.com">bhupathinaidu0987@gmail.com</a></li>
+          <li><a href="tel:+911234567891">+91 1234567891</a></li>
+          <li><a href="#contact">WhatsApp Us</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 <span>Bhupathi Creates</span>. All Rights Reserved. Made with ❤️ for Creators.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" aria-label="Instagram">📸</a>
+        <a href="#" class="social-link" aria-label="YouTube">▶️</a>
+        <a href="#" class="social-link" aria-label="Twitter">🐦</a>
+        <a href="#" class="social-link" aria-label="WhatsApp">💬</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+  <script>
+    // Hamburger
+    const ham = document.getElementById('hamburger');
+    const menu = document.getElementById('mobileMenu');
+    ham.addEventListener('click', () => {
+      ham.classList.toggle('open');
+      menu.classList.toggle('open');
+    });
+    function closeMobile() {
+      ham.classList.remove('open');
+      menu.classList.remove('open');
+    }
+
+    // Back to top
+    const bt = document.getElementById('backTop');
+    window.addEventListener('scroll', () => {
+      bt.classList.toggle('visible', window.scrollY > 400);
+    });
+
+    // Smooth nav active highlight
+    const links = document.querySelectorAll('.nav-links a');
+    const sections = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 120) current = s.id;
+      });
+      links.forEach(l => {
+        l.style.color = l.getAttribute('href') === `#${current}` ? 'var(--white)' : '';
+      });
+    });
+
+    // Form submit
+    function handleSubmit(btn) {
+      btn.textContent = 'Sending…';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = '✓ Message Sent! We\'ll reply within 4 hours.';
+        btn.style.background = 'linear-gradient(135deg,#42e8a0,#00cc77)';
+      }, 1500);
+    }
+
+    // Animate on scroll (simple)
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.service-card, .price-card, .test-card, .proc-step, .port-item').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(25px)';
+      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
